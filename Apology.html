@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Georgia', serif; background:linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; display:flex; justify-content:center; align-items:center; overflow:hidden; padding:20px;}
+  .container{max-width:600px;width:100%;background:#f5e6e8;border-radius:30px;padding:50px 40px;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative;min-height:500px;}
+  /* Hearts animation */
+  .hearts{position:fixed;width:100%;height:100%;top:0;left:0;pointer-events:none;}
+  .heart{position:absolute;font-size:20px;opacity:0;animation:float 6s linear infinite;}
+  .heart:nth-child(1){left:10%;animation-delay:0s;}
+  .heart:nth-child(2){left:25%;animation-delay:1s;}
+  .heart:nth-child(3){left:40%;animation-delay:2s;}
+  .heart:nth-child(4){left:55%;animation-delay:3s;}
+  .heart:nth-child(5){left:70%;animation-delay:4s;}
+  .heart:nth-child(6){left:85%;animation-delay:5s;}
+  @keyframes float{0%{transform:translateY(100vh) rotate(0);opacity:0}10%,90%{opacity:0.8}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+  /* Slide styling */
+  .slide{display:none;text-align:center;animation:fadeIn 0.6s;}
+  .slide.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);}}
+  h1,h2{color:#d63447;margin-bottom:20px;}
+  h1{font-size:42px;} h2{font-size:36px;}
+  .subtitle{color:#666;font-style:italic;margin-bottom:30px;}
+  .message{color:#333;line-height:1.8;margin-bottom:20px;}
+  .highlight{color:#d63447;font-weight:bold;}
+  .signature{font-style:italic;color:#666;margin-top:30px;}
+  .decorative-line{width:100px;height:2px;background:linear-gradient(to right,transparent,#d63447,transparent);margin:20px auto;}
+  .big-emoji{font-size:100px;margin:30px 0;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+  .celebrating{animation:celebrate 0.6s ease-in-out 3;}
+  @keyframes celebrate{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.2) rotate(-5deg)}75%{transform:scale(1.2) rotate(5deg)}}
+  /* List */
+  .reasons-list{list-style:none;text-align:left;margin:20px auto;max-width:400px;}
+  .reasons-list li{margin-bottom:10px;font-size:18px;}
+  /* Buttons */
+  .choice-buttons{display:flex;justify-content:center;gap:20px;margin-top:30px;}
+  .choice-btn{padding:12px 30px;border:none;border-radius:25px;font-size:18px;font-weight:bold;cursor:pointer;transition:all 0.3s;}
+  .yes-btn{background:linear-gradient(135deg,#11998e,#38ef7d);color:white;}
+  .no-btn{background:linear-gradient(135deg,#eb3349,#f45c43);color:white;}
+  .choice-btn:hover{transform:scale(1.05);}
+  /* Navigation - fixed at bottom */
+  .navigation {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 32px;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    background: transparent;
+    pointer-events: none;
+  }
+  .nav-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 0 32px;
+    font-size: 18px;
+    font-weight: bold;
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    pointer-events: auto;
+    transition: box-shadow 0.2s;
+  }
+  .nav-btn:focus,
+  .nav-btn:hover {
+    box-shadow: 0 4px 14px rgba(102,126,234,0.15), 0 2px 6px rgba(145,76,161,0.12);
+  }
+  .dots {
+    display: flex;
+    gap: 12px;
+    pointer-events: auto;
+  }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.2s;
+  }
+  .dot.active {
+    background: #d63447;
+  }
+  @media (max-width: 600px) {
+    .container {padding: 30px 10px;}
+    .nav-btn {margin: 0 4px; padding: 10px 14px;}
+    .navigation {padding: 0 4px;}
+  }
+</style>
+</head>
+<body>
+<div class="hearts">
+  <div class="heart">💕</div>
+  <div class="heart">💖</div>
+  <div class="heart">💗</div>
+  <div class="heart">💝</div>
+  <div class="heart">💕</div>
+  <div class="heart">💖</div>
+</div>
+<div class="container">
+  <!-- Slides -->
+  <div class="slide active" id="slide1">
+    <div class="big-emoji">🌹</div>
+    <h1>I'm Sorry</h1>
+    <div class="subtitle">From the bottom of my heart</div>
+    <div class="message">For every time I annoy or make u upset</div>
+  </div>
+  <div class="slide" id="slide2">
+    <div class="big-emoji">😭</div>
+    <h2>I Messed Up</h2>
+    <div class="message">I know I hurt you, and I can't express how <span class="highlight">truly sorry</span> I am<br>Please don't be upset baby.</div>
+  </div>
+  <div class="slide" id="slide3">
+    <div class="big-emoji">💖</div>
+    <h2>You Mean Everything</h2>
+    <div class="message">Seeing you upset breaks my heart<br>You mean so much to me</div>
+  </div>
+  <div class="slide" id="slide4">
+    <h2>Why I Love You</h2>
+    <ul class="reasons-list">
+      <li>💕 Your beautiful smile lights up my day</li>
+      <li>💕 You always care for me</li>
+      <li>💕 The way you make me laugh</li>
+      <li>💕 How you understand me like no one else</li>
+      <li>💕 Everything about you is perfect</li>
+    </ul>
+  </div>
+  <div class="slide" id="slide5">
+    <div class="big-emoji">🤝</div>
+    <h2>Promise</h2>
+    <div class="message">I promise to be <span class="highlight">better</span> for you<br>I never mean to hurt you<br>I am trying to communicate better</div>
+  </div>
+  <div class="slide" id="slide6">
+    <div class="big-emoji">❤️</div>
+    <h2>Please Forgive Me</h2>
+    <div class="message">I love you more than words can say<br>You are the <span class="highlight">best</span></div>
+    <div class="decorative-line"></div>
+    <div class="signature">Your Big forehead Man ♥</div>
+  </div>
+  <div class="slide" id="slide7">
+    <div class="big-emoji">😢❓</div>
+    <h2>Do You Forgive Me?</h2>
+    <div class="choice-buttons">
+      <button class="choice-btn yes-btn" onclick="forgive()">YES 💖</button>
+      <button class="choice-btn no-btn" onclick="sayNo()">NO 😠</button>
+    </div>
+  </div>
+  <div class="slide" id="slide8">
+    <div class="big-emoji">😭</div>
+    <h2>PLEASEE FORGIVE MEEE</h2>
+    <div class="message">I love you baby! I promise I'll never upset you again 🥺</div>
+    <div class="choice-buttons">
+      <button class="choice-btn yes-btn" onclick="forgiveFromSlide8()">YES 💖</button>
+      <button class="choice-btn no-btn" onclick="noFromSlide8()">NO 😠</button>
+    </div>
+  </div>
+  <div class="slide" id="slide9">
+    <div class="big-emoji celebrating">🎉</div>
+    <h2>YAYY I LOVE U SO MUCH</h2>
+    <div class="message"><strong>MWAH MWAH MWAH 💋</strong></div>
+  </div>
+</div>
+<!-- Fixed Navigation -->
+<div class="navigation">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+</div>
+<script>
+let currentSlide=1;
+function showSlide(n){
+  const slides=document.querySelectorAll('.slide');
+  slides.forEach(s=>s.classList.remove('active'));
+  if(n<1)n=1; if(n>slides.length)n=slides.length;
+  currentSlide=n; slides[currentSlide-1].classList.add('active');
+  document.getElementById('prevBtn').style.display=(currentSlide<=1||currentSlide>=7)?'none':'inline-block';
+  document.getElementById('nextBtn').style.display=(currentSlide>=7)?'none':'inline-block';
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i==currentSlide-1));
+}
+function changeSlide(n){showSlide(currentSlide+n);}
+function forgive(){showSlide(9);}
+function sayNo(){showSlide(8);}
+function forgiveFromSlide8(){showSlide(9);}
+function noFromSlide8(){showSlide(7);}
+showSlide(currentSlide);
+</script>
+</body>
+</html>
